@@ -1,0 +1,28 @@
+# Description: Collection of useful Guile Scheme libraries
+# URL: https://www.nongnu.org/guile-lib/
+# Maintainer: faron
+# Depends on: guile
+# Build-depends on: pkgconf
+
+name=guile-lib
+version=0.2.8.1
+release=1
+source=(https://download.savannah.gnu.org/releases/guile-lib/guile-lib-${version}.tar.gz)
+
+build() {
+    cd guile-lib-${version}
+
+    ./configure \
+        --prefix=/usr
+
+    make
+    make DESTDIR="${PKG}" install
+
+    mkdir -p "${PKG}/usr/share/guile/site/3.0"
+    cp -a "${PKG}/usr/share/guile-lib/." \
+        "${PKG}/usr/share/guile/site/3.0/"
+
+    rm -rf "${PKG}/usr/share/guile-lib"
+
+    rm -f "${PKG}/usr/share/info/dir"
+}
