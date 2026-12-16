@@ -1,0 +1,17 @@
+# Description: Redis client library for GNU Guile
+# URL: https://github.com/aconchillo/guile-redis
+# Maintainer: faron <646946455z@gmail.com>
+# Depends on: guile
+
+name=guile-redis
+version=2.2.0
+release=1
+source=(https://github.com/aconchillo/guile-redis/archive/refs/tags/$version.tar.gz)
+
+build() {
+    cd $name-$version
+    autoreconf -vif
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+}
