@@ -1,0 +1,27 @@
+
+# Description: GNU TLS bindings for GNU Guile
+# URL: https://codeberg.org/guile-gnutls/guile-gnutls
+# Maintainer: faron
+# Depends on: guile gnutls
+# Build-depends on: pkgconf texinfo
+
+name=guile-gnutls
+version=5.0.3
+release=1
+source=(https://codeberg.org/guile-gnutls/guile-gnutls/releases/download/v${version}/guile-gnutls-${version}.tar.gz)
+
+build() {
+    cd ${name}-${version}
+
+    ./configure \
+        --prefix=/usr \
+        --with-guile-site-dir=/usr/share/guile/site/3.0 \
+        --with-guile-site-ccache-dir=/usr/lib/guile/3.0/site-ccache \
+        --with-guile-extension-dir=/usr/lib/guile/3.0/extensions
+
+    make
+    make check
+    make DESTDIR="${PKG}" install
+
+    rm -f "${PKG}/usr/share/info/dir"
+}
