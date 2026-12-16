@@ -1,0 +1,28 @@
+
+# Build artifacts
+src/
+pkg/
+work/
+*.pkg.tar.gz
+*.pkg.tar.xz
+*.pkg.tar.zst
+
+# Downloaded archives
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+*.tar.zst
+*.tgz
+*.zip
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*~
+
+# Editor files
+.vim/
+.idea/
+.vscode/
