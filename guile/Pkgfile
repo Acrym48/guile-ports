@@ -1,0 +1,24 @@
+# Description: GNU Guile interpreter and compiler for the Scheme programming language
+# URL: https://www.gnu.org/software/guile/
+# Maintainer: faron <646946455z@gmail.com>
+# Depends on: boehm-gc libgmp libffi libunistring readline
+
+name=guile
+version=3.0.12
+release=1
+source=(https://ftp.gnu.org/gnu/$name/$name-$version.tar.gz)
+
+build() {
+    cd $name-$version
+    ./configure \
+        --prefix=/usr \
+        --mandir=/usr/share/man \
+        --disable-nls
+
+    find . -name Makefile -exec sed -i -e 's/-Werror/-Wno-error/g' {} +
+    sed -i -e 's/-Werror/-Wno-error/g' libtool
+
+    make
+    make DESTDIR=$PKG install
+    rm -rf $PKG/usr/share/info
+}
