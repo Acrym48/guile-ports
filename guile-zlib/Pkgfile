@@ -1,0 +1,25 @@
+
+# Description: GNU Guile bindings to zlib
+# URL: https://codeberg.org/guile-compression/guile-zlib
+# Maintainer: faron
+# Depends on: guile zlib
+# Build-depends on: autoconf automake pkgconf texinfo
+
+name=guile-zlib
+version=0.2.2
+release=1
+
+source=(https://deb.debian.org/debian/pool/main/g/guile-zlib/guile-zlib_${version}.orig.tar.gz)
+
+build() {
+    cd guile-zlib
+
+    autoreconf -vif
+
+    ./configure --prefix=/usr
+    make GUILE_AUTO_COMPILE=0
+    make check
+    make DESTDIR="${PKG}" install
+
+    rm -f "${PKG}/usr/share/info/dir"
+}
