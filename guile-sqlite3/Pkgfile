@@ -1,0 +1,28 @@
+
+# Description: SQLite3 bindings for GNU Guile
+# URL: https://codeberg.org/guile-sqlite3/guile-sqlite3
+# Maintainer: faron
+# Depends on: guile sqlite
+# Build-depends on: autoconf automake pkgconf
+
+name=guile-sqlite3
+version=0.1.3
+release=1
+source=(https://ftp.task.gda.pl/debian/pool/main/g/guile-sqlite3/guile-sqlite3_${version}.orig.tar.gz)
+
+build() {
+    cd guile-sqlite3
+
+    mkdir -p build-aux
+    touch build-aux/texinfo.tex
+
+    autoreconf -vif
+
+    ./configure --prefix=/usr
+    make
+    make check
+    make DESTDIR="${PKG}" install
+
+    rm -f "${PKG}/usr/share/info/dir"
+}
+

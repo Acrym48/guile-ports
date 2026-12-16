@@ -1,0 +1,11 @@
+drwxr-xr-x	root/root	usr/
+drwxr-xr-x	root/root	usr/lib/
+drwxr-xr-x	root/root	usr/lib/guile/
+drwxr-xr-x	root/root	usr/lib/guile/3.0/
+drwxr-xr-x	root/root	usr/lib/guile/3.0/site-ccache/
+-rw-r--r--	root/root	usr/lib/guile/3.0/site-ccache/sqlite3.go
+drwxr-xr-x	root/root	usr/share/
+drwxr-xr-x	root/root	usr/share/guile/
+drwxr-xr-x	root/root	usr/share/guile/site/
+drwxr-xr-x	root/root	usr/share/guile/site/3.0/
+-rw-r--r--	root/root	usr/share/guile/site/3.0/sqlite3.scm
