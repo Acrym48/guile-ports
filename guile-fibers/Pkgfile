@@ -1,0 +1,29 @@
+
+# Description: Concurrent ML-like concurrency for GNU Guile
+# URL: https://codeberg.org/guile/fibers
+# Maintainer: faron
+# Depends on: guile
+# Build-depends on: pkgconf autoconf automake texinfo
+
+name=guile-fibers
+version=1.4.3
+release=1
+source=(https://debian.task.gda.pl/debian/pool/main/g/guile-fibers/guile-fibers_${version}.orig.tar.xz)
+
+
+build() {
+    cd guile-fibers-${version}
+
+    mkdir -p build-aux
+    touch build-aux/texinfo.tex
+
+    ./autogen.sh
+
+    ./configure --prefix=/usr
+    make
+    make check
+    make DESTDIR="${PKG}" install
+
+    rm -f "${PKG}/usr/share/info/dir"
+}
+
