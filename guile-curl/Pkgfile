@@ -1,0 +1,19 @@
+# Description: cURL bindings for GNU Guile
+# URL: https://github.com/spk121/guile-curl
+# Maintainer: faron <646946455z@gmail.com>
+# Depends on: guile libcurl pkg-config
+
+name=guile-curl
+version=0.10
+release=1
+source=(https://github.com/spk121/guile-curl/archive/refs/tags/v$version.tar.gz)
+
+build() {
+    cd $name-$version
+    mkdir -p build-aux
+    touch build-aux/texinfo.tex
+    autoreconf -vif
+    ./configure --prefix=/usr --disable-nls
+    make
+    make DESTDIR=$PKG install
+}

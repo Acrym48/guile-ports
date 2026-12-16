@@ -1,0 +1,7 @@
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -1,3 +1,4 @@
++AUTOMAKE_OPTIONS = no-texinfo.tex
+ # Makefile.am for guile-curl
+ #
+ # Copyright (C) 2010-2022  Mike Gran
