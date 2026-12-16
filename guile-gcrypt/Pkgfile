@@ -1,0 +1,27 @@
+
+# Description: GNU Libgcrypt bindings for GNU Guile
+# URL: https://codeberg.org/guile-gcrypt/guile-gcrypt
+# Maintainer: faron
+# Depends on: guile libgcrypt
+# Build-depends on: autoconf automake texinfo pkgconf
+
+name=guile-gcrypt
+version=0.5.0
+release=1
+source=(https://mirror.yandex.ru/debian/pool/main/g/guile-gcrypt/guile-gcrypt_${version}.orig.tar.gz)
+
+build() {
+    cd ${name}-${version}
+
+    mkdir -p build-aux
+    touch build-aux/texinfo.tex
+
+    ./bootstrap.sh
+
+    ./configure --prefix=/usr
+    make
+    make check
+    make DESTDIR="${PKG}" install
+
+    rm -f "${PKG}/usr/share/info/dir"
+}
