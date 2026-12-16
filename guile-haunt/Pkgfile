@@ -1,0 +1,24 @@
+# Description: Functional static site generator written in Guile Scheme
+# URL: https://dthompson.us/projects/haunt.html
+# Maintainer: faron
+# Depends on: guile guile-lib guile-commonwork
+# Build-depends on: pkgconf
+
+name=guile-haunt
+version=0.4.0
+release=1
+source=(https://deb.debian.org/debian/pool/main/h/haunt/haunt_${version}.orig.tar.gz)
+
+build() {
+    cd haunt-${version}
+
+    ./configure \
+        --prefix=/usr \
+        --datadir=/usr/share \
+        --libdir=/usr/lib
+
+    make
+    make DESTDIR="${PKG}" install
+
+    rm -f "${PKG}/usr/share/info/dir"
+}
