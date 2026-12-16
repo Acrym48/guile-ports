@@ -1,0 +1,26 @@
+
+# Description: CommonMark parser for GNU Guile
+# URL: https://codeberg.org/spritely/guile-commonmark
+# Maintainer: faron
+# Depends on: guile guile-lib
+# Build-depends on: autoconf automake pkgconf texinfo
+
+name=guile-commonmark
+version=20260108+ed3ce543ca
+release=1
+source=(https://deb.debian.org/debian/pool/main/g/guile-commonmark/guile-commonmark_${version}.orig.tar.gz)
+
+build() {
+    cd guile-commonmark-${version}
+
+    mkdir -p build-aux
+    touch build-aux/texinfo.tex
+    autoreconf -vif
+
+    ./configure --prefix=/usr
+
+    make
+    make DESTDIR="${PKG}" install
+
+    rm -f "${PKG}/usr/share/info/dir"
+}
