@@ -1,0 +1,16 @@
+# Description: JSON module for Guile
+# URL: https://github.com/aconchillo/guile-json
+# Maintainer: faron <646946455z@gmail.com>
+# Depends on: guile
+
+name=guile-json
+version=4.7.3
+release=1
+source=(https://download.savannah.gnu.org/releases/guile-json/$name-$version.tar.gz)
+
+build() {
+    cd $name-$version
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+}
